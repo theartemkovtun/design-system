@@ -1,6 +1,6 @@
 {
   "name": "@theartemkovtun/neith-ds",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design system for internal tools, built on shadcn/ui and maintained by agents.",
   "license": "MIT",
   "repository": {

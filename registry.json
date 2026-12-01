@@ -158,6 +158,26 @@
       "since": "0.1.0",
       "source": "src/components/ui/popover.tsx",
       "docs": "docs/components/popover.mdx"
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "summary": "Small animated indicator for loading of unknown duration.",
+      "exports": [
+        "Spinner",
+        "spinnerVariants"
+      ],
+      "keywords": [
+        "spinner",
+        "loading",
+        "loader",
+        "progress",
+        "busy",
+        "pending"
+      ],
+      "since": "0.2.0",
+      "source": "src/components/ui/spinner.tsx",
+      "docs": "docs/components/spinner.mdx"
     }
   ]
 }

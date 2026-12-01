@@ -1,0 +1,46 @@
+---
+name: spinner
+title: Spinner
+summary: Small animated indicator for loading of unknown duration.
+exports: [Spinner, spinnerVariants]
+keywords: [spinner, loading, loader, progress, busy, pending]
+since: 0.2.0
+---
+
+# Spinner
+
+Small animated indicator for loading of unknown duration. Use it while a request is in
+flight, inside a `Button` during submission, or in place of content that has not arrived.
+For determinate progress, use a progress bar instead.
+
+## Usage
+
+```tsx
+import { Spinner, Button } from "@theartemkovtun/neith-ds"
+
+<Spinner />
+<Spinner size="lg" label="Loading results" />
+<Button disabled><Spinner size="sm" label="Saving" /> Saving…</Button>
+```
+
+Show or hide it by mounting it conditionally: `{isLoading && <Spinner />}`.
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `sm \| md \| lg` | `md` | `sm` is 12px, `md` 16px, `lg` 24px. |
+| `label` | `string` | `"Loading"` | Accessible name, rendered as `aria-label`. |
+| `className` | `string` | | Merged after the variant classes, so it can override size or colour. |
+
+All other `svg` props are forwarded. An explicit `aria-label` takes precedence over `label`.
+The spinner takes its colour from `currentColor`; recolour it with a class such as
+`text-muted-foreground`.
+
+## Accessibility
+
+- Renders with `role="status"`, so assistive technology announces it politely when it mounts.
+- Always has an accessible name: "Loading" by default, or `label` / `aria-label`.
+- Not interactive and not focusable; it never enters the tab order or moves focus.
+- Under `prefers-reduced-motion` the rotation slows down but keeps going, since the motion
+  is what signals loading.

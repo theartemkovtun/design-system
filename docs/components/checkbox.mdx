@@ -1,0 +1,25 @@
+---
+name: checkbox
+title: Checkbox
+summary: Binary or indeterminate toggle for forms and lists.
+exports: [Checkbox]
+keywords: [checkbox, toggle, form, boolean]
+since: 0.1.0
+---
+
+# Checkbox
+
+Binary or indeterminate toggle for forms and lists.
+
+## Usage
+
+```tsx
+import { Checkbox, Label } from "@theartemkovtun/neith-ds"
+
+<Checkbox id="terms" checked={accepted} onCheckedChange={setAccepted} />
+<Label htmlFor="terms">Accept terms</Label>
+```
+
+## Props
+
+All Radix `Checkbox.Root` props are forwarded: `checked`, `defaultChecked`, `onCheckedChange`, `disabled`, `required`, `name`, `value`.

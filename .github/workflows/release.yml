@@ -1,0 +1,47 @@
+name: Release
+
+# Publishes whatever version is in package.json if npm does not have it yet.
+# The version bump itself lands in the merged pull request (see CLAUDE.md).
+# Auth is npm trusted publishing (OIDC): there is no npm token in this repo.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency: release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - id: version
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.published == 'false'
+        run: pnpm install --frozen-lockfile
+      - if: steps.version.outputs.published == 'false'
+        run: pnpm check
+      - if: steps.version.outputs.published == 'false'
+        run: npm publish --access public --provenance
+      - if: steps.version.outputs.published == 'false'
+        run: |
+          git tag "v${{ steps.version.outputs.version }}"
+          git push origin "v${{ steps.version.outputs.version }}"

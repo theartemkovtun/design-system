@@ -1,0 +1,27 @@
+---
+name: badge
+title: Badge
+summary: Small status or category marker.
+exports: [Badge, badgeVariants]
+keywords: [badge, tag, chip, status, pill]
+since: 0.1.0
+---
+
+# Badge
+
+Small status or category marker.
+
+## Usage
+
+```tsx
+import { Badge } from "@theartemkovtun/neith-ds"
+
+<Badge variant="secondary">Draft</Badge>
+```
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | see `badgeVariants` in source | `default` | Visual style. |
+| `asChild` | `boolean` | `false` | Render the child element with badge styles. |

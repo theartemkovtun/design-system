@@ -1,0 +1,32 @@
+---
+name: command
+title: Command
+summary: Searchable list of options or actions with keyboard navigation.
+exports: [Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator]
+keywords: [command, search, combobox, autocomplete, filter list, palette]
+since: 0.1.0
+---
+
+# Command
+
+Searchable list of options or actions with keyboard navigation.
+
+## Usage
+
+```tsx
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@theartemkovtun/neith-ds"
+
+<Command>
+  <CommandInput placeholder="Search..." />
+  <CommandList>
+    <CommandEmpty>No results.</CommandEmpty>
+    <CommandGroup heading="Fruits">
+      <CommandItem onSelect={() => pick("apple")}>Apple</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## Props
+
+cmdk props are forwarded on each part. Put `Command` inside `PopoverContent` to build a searchable dropdown. `CommandDialog` renders the list in a modal.

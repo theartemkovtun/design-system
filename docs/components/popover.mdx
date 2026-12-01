@@ -1,0 +1,29 @@
+---
+name: popover
+title: Popover
+summary: Floating panel anchored to a trigger.
+exports: [Popover, PopoverTrigger, PopoverContent, PopoverAnchor]
+keywords: [popover, floating, overlay, dropdown panel]
+since: 0.1.0
+---
+
+# Popover
+
+Floating panel anchored to a trigger.
+
+## Usage
+
+```tsx
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@theartemkovtun/neith-ds"
+
+<Popover>
+  <PopoverTrigger asChild>
+    <Button variant="outline">Filters</Button>
+  </PopoverTrigger>
+  <PopoverContent align="start">Panel content</PopoverContent>
+</Popover>
+```
+
+## Props
+
+Radix Popover props are forwarded on each part. `PopoverContent` defaults to `align="center"` and `sideOffset={4}`.

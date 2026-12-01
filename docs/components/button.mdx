@@ -1,0 +1,30 @@
+---
+name: button
+title: Button
+summary: Clickable action with variants and sizes.
+exports: [Button, buttonVariants]
+keywords: [button, action, submit, link, cta]
+since: 0.1.0
+---
+
+# Button
+
+Clickable action with variants and sizes.
+
+## Usage
+
+```tsx
+import { Button } from "@theartemkovtun/neith-ds"
+
+<Button variant="outline" size="sm" onClick={save}>Save</Button>
+```
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `default \| destructive \| outline \| secondary \| ghost \| link` | `default` | Visual style. |
+| `size` | see `buttonVariants` in source | `default` | Icon sizes are square. |
+| `asChild` | `boolean` | `false` | Render the child element (for example a link) with button styles. |
+
+All native `button` props are forwarded.

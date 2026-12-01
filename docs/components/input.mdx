@@ -1,0 +1,24 @@
+---
+name: input
+title: Input
+summary: Single-line text field.
+exports: [Input]
+keywords: [input, text field, form, textbox]
+since: 0.1.0
+---
+
+# Input
+
+Single-line text field.
+
+## Usage
+
+```tsx
+import { Input } from "@theartemkovtun/neith-ds"
+
+<Input type="email" placeholder="you@example.com" />
+```
+
+## Props
+
+All native `input` props are forwarded. Set `aria-invalid` to show the error state. Pair with `Label` for an accessible name.

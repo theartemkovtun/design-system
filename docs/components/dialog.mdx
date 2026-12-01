@@ -1,0 +1,34 @@
+---
+name: dialog
+title: Dialog
+summary: Modal window that interrupts the page for a focused task.
+exports: [Dialog, DialogTrigger, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose]
+keywords: [dialog, modal, overlay, confirm]
+since: 0.1.0
+---
+
+# Dialog
+
+Modal window that interrupts the page for a focused task.
+
+## Usage
+
+```tsx
+import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@theartemkovtun/neith-ds"
+
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Delete</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Delete project?</DialogTitle>
+      <DialogDescription>This cannot be undone.</DialogDescription>
+    </DialogHeader>
+  </DialogContent>
+</Dialog>
+```
+
+## Props
+
+Radix Dialog props are forwarded on each part. `DialogContent` takes `showCloseButton` (default `true`). Always include a `DialogTitle` for screen readers.

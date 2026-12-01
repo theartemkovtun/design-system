@@ -1,5 +1,11 @@
 # @theartemkovtun/neith-ds
 
+## 0.2.0
+
+### Minor Changes
+
+- f61a04e: Add Spinner, a small animated loading indicator with sm, md and lg sizes and an accessible label.
+
 ## 0.1.1
 
 ### Patch Changes
